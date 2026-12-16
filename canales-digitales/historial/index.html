@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=375, initial-scale=1">
-<title>Prototipo Historial BDB · Useberry 375x800</title>
+<title>Prototipo Historial BDB 2 · Useberry 375x800</title>
 <meta name="claude:search" content="Prototipo navegable de una app bancaria móvil a 375 por 800 píxeles, sin marco ni textos de apoyo, pensado para pruebas de usabilidad. Se recorre el dashboard, el detalle de producto y el historial de movimientos con filtros. Pantallas en azul y blanco, a pantalla completa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -271,6 +271,66 @@ html,body{background:var(--app)}body{overflow:hidden}
       <div id="toast" style="position:absolute;left:16px;right:16px;bottom:24px;background:#1A1A1A;color:#fff;border-radius:10px;padding:12px 16px;font-size:14px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:9"></div>
     </section>
 
+    <!-- VOUCHER -->
+<style>
+.vc{padding:64px 16px 40px}
+.vcard{background:#fff;border:1px solid #E6E6E6;border-radius:8px;position:relative}
+.vtop{padding:24px 16px 0;display:flex;flex-direction:column;gap:16px}
+.vtop h2{margin:0;font-size:24px;line-height:36px;font-weight:500;color:#000}
+.vdate{font-size:14px;line-height:20px;color:#444;letter-spacing:.2px}
+.vlogo{margin-top:8px}
+.vcut{height:48px;position:relative}
+.vcut::before,.vcut::after{content:"";position:absolute;top:12px;width:24px;height:24px;border-radius:50%;background:#F6FAFF;border:1px solid #E6E6E6}
+.vcut::before{left:-13px;clip-path:inset(0 0 0 12px)}.vcut::after{right:-13px;clip-path:inset(0 12px 0 0)}
+.vcut i{position:absolute;left:41px;right:41px;top:24px;border-top:2px dotted #9A9A9A}
+.vbody{padding:0 16px;display:flex;flex-direction:column;gap:16px}
+.vval{background:#ECFFE2;border-radius:8px;padding:24px;text-align:center}
+.vval span{font-size:14px;color:#444;line-height:24px}
+.vval b{display:block;font-size:24px;line-height:36px;font-weight:500;color:#000;margin-top:8px}
+.vval sup{font-size:14px;font-weight:500;vertical-align:10px;line-height:0}
+.vcon{font-size:14px;line-height:20px;color:#444;letter-spacing:.2px;padding-bottom:16px;border-bottom:1px dotted #9A9A9A}
+.vrow span:first-child{white-space:nowrap}
+.vrow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#444;letter-spacing:.2px}
+.vrow em{font-style:normal;font-size:16px;line-height:24px;text-align:right}
+.vrows{display:flex;flex-direction:column;gap:8px}
+.free{background:#95E077;color:#105C00;font-size:12px;font-weight:500;line-height:16px;padding:2px 8px;border-radius:12px}
+.vbtns{padding:24px 16px;display:flex;flex-direction:column;gap:16px}
+.vb{height:48px;border-radius:12px;font:500 16px Roboto,sans-serif;letter-spacing:.2px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.vb.p{background:#0043A9;color:#fff;border:0}
+.vb.s{background:#fff;color:#0043A9;border:2px solid #0043A9}
+.vb:focus-visible{outline:2px solid #0043A9;outline-offset:2px}
+</style>
+    <section class="screen" id="s-vou">
+      <div class="top hh"><img class="img" alt="" src="data:image/png;base64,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"><button class="hot" aria-label="Volver" data-back="hist" style="left:2.222%;top:37.5%;width:12.22%;height:57.5%"></button></div>
+      <div class="scroll-y">
+        <div class="vc">
+          <div class="vcard">
+            <div class="vtop">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAIAAABuYg/PAAADM0lEQVR4Xr2WPUwTYRjH3xqTdvHuJupwpeegJtLSLsVILKlDIwOGD/kwYYBKYYChB9bVFmewdHChQkvCIBXiGTXWwECRSGhNLAUc6kALmFinXl3KVHM50/voe9dr0f6nprl7fvc8z/953ldVLBZBvXShXiBGdYVdVJJZ/ix3kE18TFGfM9HjXPr3WQ4AcEmNGS6bDVrTrUZb+7UuJXFU8j3Ln+UC8bn5XT8LkBKOEv2moQdGB47qZR6TgwW++GeiXnkMXzhKuNs8/cZhKZ4kzLNBBmJ+JcURyWkhn9p90BfhMPL9cHhvqQYSq77mYX9HsPx1iBs9G+R5SACAV8nQk/XJyrDwfqi26on0Ij4XiIu7ICjjCZ3uWbb9oDM1F5AvVIPtThwhaqz0p6CM4f2lmkmIGouNp2PjR6XQdCE3H5vj4wWwl3uQriqUvyOEY/qiSvD4Qtyf5w0oB4t8p2pOy33bc/d6J9sFPo0uMKsHUsad9KbCJEQatbim2rwAAMdqV/nnRlIUBHaQ3asBZtCapu1MYzwb5DdYhJ1MFAI7/MXlq1A6lFi8/wYAMLs9LTUwp3QaAssX5FZtuRA1tja4iWP6SIqa3WLKCBXNCyt3nrFW1kksctZ+J3Ta9dahsBIcDOVN31+pAI4Ra4ObTQ1mUTi+/eSPBVQDG2ocEx9F9gXzhxSFY8S68+uYhSzx5O0n0g0t96FcZq2NghEBgCn3yGr3zDbTD6/d57YyPyraTyRDgwliEKmj/dnWNLvCp6yexd7XFe0nUqv+TukfbhHnC7mbz6/QEsd/k9Yc7KXYUz+Soh6udisxhQ4ldie4bcmVEdFgzhauMSIdZhM9y7ZTOlOV/QaMQ/w4giNGPrlqpUMZJ/N9J5gzRIM9snqqDSolt9Urcrh4qJ0t5JjFdX7eqMXV1yyoIQASF57Jd46VZKhm5IBxyHcP8jp8Xfk6gvwprkqjFheUJJkZq3AyNPvJe6L4SoKoscdW70iLZBcqXL9Pc+nw/tJKMiiPRNTYWAvptLgQ3iYsVwVYSZEUtXMcPfiZOMwm2GsFosZ0KNFK2NqvdjZpzfIYVkph/0Rwg/wn1RX2BwXhYk6T7cuLAAAAAElFTkSuQmCC" width="36" height="36" alt="" style="margin:-2px">
+              <h2>¡Compra exitosa!</h2>
+              <div class="vdate">24 de agosto 2026</div>
+              <img class="vlogo" src="data:image/png;base64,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" width="156" height="32" alt="Banco de Bogotá" style="margin-left:-2px">
+            </div>
+            <div class="vcut"><i></i></div>
+            <div class="vbody">
+              <div class="vval"><span>Valor de la compra</span><b>$17.500<sup>,00</sup></b></div>
+              <div class="vcon">Compra en comercio Tostao Café Chicó</div>
+              <div class="vrows">
+                <div class="vrow"><span>Desde la cuenta:</span><em>Ahorros Nro. • • • • 1986</em></div>
+                <div class="vrow"><span>Tarjeta débito:</span><em>Nro. • • • • 1234</em></div>
+                <div class="vrow"><span>Costo de la transacción:</span><span class="free">Gratis</span></div>
+              </div>
+            </div>
+            <div class="vbtns">
+              <button class="vb p" data-toast="Compartir comprobante (fuera del alcance)">Compartir</button>
+              <button class="vb s" data-toast="Reportar transacción (fuera del alcance)"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAIAAAC0Ujn1AAACy0lEQVR4Xu1VT0zaUBh/LMIS24TuILCwhJJNLy4gO2yJLlm9uAOHEY7TODzqRV2yXS276UHrxWQnWDePY80iBzxoD8NEL/zZIBnMtCSaCS6xZq0mYNJFykpbCogZt/1uff3e7/3e932/7xlEUQTdwY3u0F7iP7UGPcpvtihMLe2xR8JVCuAbsa/MeFpEqqhxMpvc53zD9rbUnFAhInnUBs36B5oFq6jpVMk3bA+9ftiWGgCATkSTP7irqpax+jFHRHLyZ9u760K/+UKbDDAYMLcFc1vQ2zARyReKZ/oEzaFKiAxOuBh19UmZCccYOlnqlLe7ltFXDcBlI4Y3WQAAnf51DckANKGe8w/MryXo1LFEirktDmuv5gAENpphU4tTDcrJh05E5RRzfIUTytJO1Ao1UnB8BYGN1yhjhdo5lLeNug0a1Vw1AIGNLfyln+uppT0qXqdGYBPzwavUKAcQM0PNDKnf14mq3Zl1L7PuXZn2cHz5VKjIlwjHWCp+SMw88I3YcTLL8fVfSjSd1whsRK0QaoUQWHsznPyK2qAXTx3SqUHyWwdubIFwjC0Uz/HJ+9jLLSLyHZ8cbOZVfdVOay8VP3CObzjHN+bXEgAAM1RrhprkMQcnXJzylVn/AAKbAou7jWr0yxh69Wg1kuP4WvP5Ru5INQySmULxfHsZk4kQ2Djn78fJDJ0uYS6L6gBRAcf4RmBxV7miBHPEO55/DizuSYuJ/An7UxBF8eR3GXn2CZvf0mzs4NnFyWw1y4OStOD7DLVzAMCl8IXJQTp9TKdVU0yVEKe1l06VpNGhRNUX4rsYExhzOmw1x2Muy9BdRAqb8/cTkVwwnMGW6zlRGT25f+pb+FJoeBupN4+fuPqcE1EE6sHc6oT+xXaqeAu+mXg7Jq+oqCWwRe2zK80QKn4YJDNybTVAbTAx7XHfM7ei/lfooIydoovUfwDN+FguTS+LqwAAAABJRU5ErkJggg==" width="30" height="30" alt="" style="margin:-3px">Reportar esta transacción</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dtoast"></div>
+    </section>
+
     <!-- SHEET PRODUCTO -->
 <style>
 .ov{position:absolute;inset:0;z-index:20;display:none}
@@ -520,7 +580,7 @@ const st={prod:'aho',type:null,word:'',range:'6m',min:null,max:null,panel:null};
 const SIX=new Date(TODAY);SIX.setMonth(SIX.getMonth()-6);
 
 /* navegación */
-let cur='dash';const order=['dash','menu','detN','det','hist'];
+let cur='dash';const order=['dash','menu','detN','det','hist','vou'];
 function go(id,back){
   if(id===cur)return;if(typeof ptClose==='function')ptClose();
   const a=$('#s-'+cur),b=$('#s-'+id);
@@ -658,9 +718,9 @@ function render(){
   if(!rows.length){
     $('#results').innerHTML=`<div class="empty"><img src="${IMG_EMPTY}" width="140" height="133" alt=""><h3>No encontramos movimientos</h3><p>Revisa los criterios de búsqueda o intenta de nuevo con otros filtros.</p></div>`;return;
   }
-  $('#results').innerHTML=`<div class="list">${rows.map(m=>`<button class="mv"><div class="bd"><div class="d">${fd(m.d)}</div><div class="a ${m.a>0?'pos':''}">${m.a>0?'+':'-'}$ ${fmt(m.a)}<small>,00</small></div><div class="t">${esc(m.t)}</div><div class="t" style="margin-top:4px">${esc(m.s)}</div></div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0043A9" stroke-width="2" stroke-linecap="round" style="flex:none"><path d="M9 5l7 7-7 7"/></svg></button>`).join('')}</div><div class="count">${rows.length} movimiento${rows.length>1?'s':''}</div>`;
+  $('#results').innerHTML=`<div class="list">${rows.map(m=>`<button class="mv" data-a="${m.a}"><div class="bd"><div class="d">${fd(m.d)}</div><div class="a ${m.a>0?'pos':''}">${m.a>0?'+':'-'}$ ${fmt(m.a)}<small>,00</small></div><div class="t">${esc(m.t)}</div><div class="t" style="margin-top:4px">${esc(m.s)}</div></div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0043A9" stroke-width="2" stroke-linecap="round" style="flex:none"><path d="M9 5l7 7-7 7"/></svg></button>`).join('')}</div><div class="count">${rows.length} movimiento${rows.length>1?'s':''}</div>`;
 }
-$('#results').onclick=e=>{if(e.target.closest('.mv'))toast('Comprobante del movimiento (fuera del alcance)')};
+$('#results').onclick=e=>{const r=e.target.closest('.mv');if(!r)return;if(st.prod==='aho'&&r.dataset.a==='-17500'){stack.push(cur);go('vou',false);return}toast('Comprobante del movimiento (fuera del alcance)')};
 
 /* escala en escritorio */
 function fit(){}
