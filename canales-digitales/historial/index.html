@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=375, initial-scale=1">
-<title>Prototipo Historial BDB 2 · Useberry 375x800</title>
+<title>Prototipo Historial BDB 3 · Useberry 375x800</title>
 <meta name="claude:search" content="Prototipo navegable de una app bancaria móvil a 375 por 800 píxeles, sin marco ni textos de apoyo, pensado para pruebas de usabilidad. Se recorre el dashboard, el detalle de producto y el historial de movimientos con filtros. Pantallas en azul y blanco, a pantalla completa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -720,7 +720,7 @@ function render(){
   }
   $('#results').innerHTML=`<div class="list">${rows.map(m=>`<button class="mv" data-a="${m.a}"><div class="bd"><div class="d">${fd(m.d)}</div><div class="a ${m.a>0?'pos':''}">${m.a>0?'+':'-'}$ ${fmt(m.a)}<small>,00</small></div><div class="t">${esc(m.t)}</div><div class="t" style="margin-top:4px">${esc(m.s)}</div></div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0043A9" stroke-width="2" stroke-linecap="round" style="flex:none"><path d="M9 5l7 7-7 7"/></svg></button>`).join('')}</div><div class="count">${rows.length} movimiento${rows.length>1?'s':''}</div>`;
 }
-$('#results').onclick=e=>{const r=e.target.closest('.mv');if(!r)return;if(st.prod==='aho'&&r.dataset.a==='-17500'){stack.push(cur);go('vou',false);return}toast('Comprobante del movimiento (fuera del alcance)')};
+$('#results').onclick=e=>{const r=e.target.closest('.mv');if(!r)return;if(st.prod==='aho'&&r.dataset.a==='-17500'){location.href=__base(location.pathname)+'comprobante/index.html';return}toast('Comprobante del movimiento (fuera del alcance)')};
 
 /* escala en escritorio */
 function fit(){}
@@ -739,6 +739,11 @@ $('#ptList').onclick=e=>{const b=e.target.closest('[data-pt]');if(!b)return;cons
   const d=$('#dToast');d.textContent=b.textContent.trim()+' (fuera del alcance)';d.style.opacity=1;d.style.transform='none';clearTimeout(d._t);d._t=setTimeout(()=>{d.style.opacity=0;d.style.transform='translateY(10px)'},1600)};
 renderProd();renderChips();render();
 const ac=$('#accCar');ac.addEventListener('scroll',()=>{const i=Math.round(ac.scrollLeft/(ac.scrollWidth-ac.clientWidth||1));document.querySelectorAll('#accDots i').forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
+/* URL separada del comprobante: se abre en comprobante/ y al volver llega con #hist */
+function __base(p){p=p.replace(/index\.html$/,'');return p.endsWith('/')?p:p+'/';}
+function __instant(fn){const st=document.createElement('style');st.textContent='.screen,.screen *{transition:none!important}';document.head.appendChild(st);fn();requestAnimationFrame(()=>requestAnimationFrame(()=>st.remove()));}
+function __open(t){const steps=['dash','det','hist'];stack.length=0;for(const o of order){if(o===t)break;if(steps.includes(o))stack.push(o)}if(t==='detN'||t==='menu'){stack.length=0;stack.push('dash')}__instant(()=>go(t,false));}
+(function(){const t=location.hash.slice(1);if(['dash','menu','detN','det','hist'].includes(t)&&t!=='dash'){__open(t);}if(location.hash)history.replaceState(null,'',location.pathname+location.search);})();
 }
 </script>
 </body>
