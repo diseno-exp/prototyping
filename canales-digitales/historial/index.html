@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=375, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prototipo Historial BDB 3 · Useberry 375x800</title>
 <meta name="claude:search" content="Prototipo navegable de una app bancaria móvil a 375 por 800 píxeles, sin marco ni textos de apoyo, pensado para pruebas de usabilidad. Se recorre el dashboard, el detalle de producto y el historial de movimientos con filtros. Pantallas en azul y blanco, a pantalla completa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,7 @@ body{margin:0;background:var(--stage);color:var(--ink);font:16px/1.5 Roboto,syst
 </head>
 <body>
 <style>
-.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:0}
+.wrap{min-height:100vh;min-height:100dvh;display:block;padding:0}
 .side{display:none!important}
 .side h1{font-size:32px;line-height:1.05;margin:0 0 8px;font-weight:700;text-wrap:balance}
 .side p{color:var(--muted);margin:0 0 20px;font-size:15px}
@@ -32,8 +32,8 @@ body{margin:0;background:var(--stage);color:var(--ink);font:16px/1.5 Roboto,syst
 .steps button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .steps button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .note{font-size:13px;color:var(--muted);margin-top:16px}
-.phone{width:375px;height:800px;flex:none}
-.app{position:relative;width:375px;height:800px;border-radius:0;overflow:hidden;background:var(--app);color:#1A1A1A;font-family:Roboto,system-ui,sans-serif}
+.phone{width:100%;height:100vh;height:100dvh;flex:none}
+.app{position:relative;width:100%;height:100%;border-radius:0;overflow:hidden;background:var(--app);color:#1A1A1A;font-family:Roboto,system-ui,sans-serif}
 html,body{background:var(--app)}body{overflow:hidden}
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--app);transition:transform .32s cubic-bezier(.2,.7,.2,1),opacity .32s;transform:translateX(100%);opacity:0;pointer-events:none}
 .screen.active{transform:none;opacity:1;pointer-events:auto}
